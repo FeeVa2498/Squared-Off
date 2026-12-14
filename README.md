@@ -139,7 +139,7 @@ Rushdown cầm đại kiếm. Có hệ thống token: bấm 5U để nạp 1 tok
 | 623L | Command grab, xách cổ hất tung lên, nối được combo trên không |
 | 5U | Nạp token (startup 30f). Cancel từ normal sang 5U thì ra Power Burst: startup 6f, hất tung nhẹ và vẫn nạp token |
 | 2U | Bắn tia lửa thấp: đòn low, disjoint, không special cancel được |
-| j.U | Bắn nổ ở cự ly sát: bản thân bị bắn lùi ra sau khá xa (khoảng 96px), đối thủ bị hất lên. Bắn ngay trong lúc airdash thì đà lao tới triệt gần hết độ giật lùi (AdRecoil=0.1), nên sau j.U thứ hai vẫn đáp đất gần đối thủ để rejump. Không dash cancel được, nhưng recovery ngắn (10f) nên nếu bắn đủ cao thì kịp airdash (66) rồi j.U tiếp như một link. Bắn thấp thì chạm đất trước. Gần tường thì đối thủ wall bounce |
+| j.U | Bắn nổ ở cự ly sát: bản thân bị bắn lùi ra sau rất xa (khoảng 192px), đối thủ bị hất lên. Bắn ngay trong lúc airdash thì đà lao tới thắng độ giật, Circle còn trôi nhẹ về trước (AdRecoil=-0.2), nên sau j.U thứ hai vẫn đáp đất gần đối thủ để rejump. Airdash của Circle: 20px/f trong 16f. Không dash cancel được, nhưng recovery ngắn (10f) nên nếu bắn đủ cao thì kịp airdash (66) rồi j.U tiếp như một link. Bắn thấp thì chạm đất trước. Gần tường thì đối thủ wall bounce |
 | 214214M | Dragon Install: trong 8 giây mọi special đều là bản EX mà không tốn token. 5U thành Dragon Blast (+3 khi bị đỡ) |
 | 236236H | Meteor Drive: lao tới bốc lửa như thiên thạch |
 
