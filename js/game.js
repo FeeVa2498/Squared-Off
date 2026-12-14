@@ -691,7 +691,8 @@
     }
     const adv = W.stats.lastAdv;
     text('Actual advantage: ' + (adv === null ? '—' : fmtAdv(adv)), X + 20, Y + 152, 24, adv === null ? '#777' : adv >= 0 ? '#1a8a3a' : '#c33');
-    text('Combo: ' + W.stats.comboHits + ' hit · ' + W.stats.comboDmg + ' dmg · Dummy: ' + W.f[1].state + (W.f[1].fd ? ' (FD)' : ''), X + 20, Y + 180, 21, '#444', 'left', false);
+    const ct = W.f[1].combo.t || 0;
+    text('Combo: ' + W.stats.comboHits + ' hit · ' + W.stats.comboDmg + ' dmg · ' + (ct / 60).toFixed(1) + 's · untech ' + Math.round(SO.comboUntech(ct) * 100) + '% · ' + W.f[1].state + (W.f[1].fd ? ' (FD)' : ''), X + 20, Y + 180, 21, '#444', 'left', false);
     text('* = placeholder data', X + 20, Y + 203, 17, '#999', 'left', false);
     // input log
     panel(1770, 186, 110, 470, 0.85);

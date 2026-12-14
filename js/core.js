@@ -49,8 +49,14 @@
     KD_HARD: 30,
     WAKEUP: 12,
     AIRTECH_INV: 10,
-    JUGGLE_DECAY: 0.05,
+    JUGGLE_DECAY: 0.02, // untech giảm thêm theo số hit (mỗi hit 2%)
     JUGGLE_MIN: 0.35,
+    // Combo drop-off theo THỜI GIAN combo (frame): [mốc, hệ số untech]. Combo càng dài, đối thủ tech càng sớm.
+    COMBO_UNTECH: [[0, 1], [150, 0.85], [270, 0.6], [390, 0.4], [510, 0.25], [630, 0.1]],
+    // hitstun trên mặt đất bị trừ 1f mỗi COMBO_STUN_STEP frame sau mốc COMBO_STUN_FROM, tối đa COMBO_STUN_MAX
+    COMBO_STUN_FROM: 180,
+    COMBO_STUN_STEP: 60,
+    COMBO_STUN_MAX: 8,
     CANCEL_EXTRA: 10,
     LANDING: 2,
     AIR_ATK_LANDING: 3,
@@ -64,6 +70,23 @@
   // ---- Tiện ích ----
   SO.clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   SO.sign = (v) => (v < 0 ? -1 : v > 0 ? 1 : 0);
+  // hệ số untech theo thời gian combo (nội suy tuyến tính giữa các mốc)
+  SO.comboUntech = function (t) {
+    const T = SO.CFG.COMBO_UNTECH;
+    for (let i = T.length - 1; i >= 0; i--) {
+      if (t >= T[i][0]) {
+        const n = T[i + 1];
+        if (!n) return T[i][1];
+        return T[i][1] + ((T[i][1] - n[1]) * (T[i][0] - t)) / (n[0] - T[i][0]);
+      }
+    }
+    return 1;
+  };
+  SO.comboStunDrop = function (t) {
+    const C = SO.CFG;
+    if (t <= C.COMBO_STUN_FROM) return 0;
+    return Math.min(C.COMBO_STUN_MAX, Math.floor((t - C.COMBO_STUN_FROM) / C.COMBO_STUN_STEP) + 1);
+  };
   SO.hash = function (a, b) {
     let h = (a * 374761393 + b * 668265263) | 0;
     h = (h ^ (h >>> 13)) * 1274126177;

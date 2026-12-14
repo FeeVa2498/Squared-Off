@@ -41,7 +41,7 @@
       this.hitstop = 0; this.stun = 0; this.untech = 0; this.kdType = ''; this.slow = 0;
       this.resetAir();
       this.invT = 0; this.throwInvT = 0;
-      this.combo = { hits: 0, scale: 1, dmg: 0 };
+      this.combo = { hits: 0, scale: 1, dmg: 0, t: 0 };
       this.buffs = { burst: 0, dmgUp: 0, grayRegen: 0 };
       this.contact = null; this.hitIdx = -1; this.chain = []; this.grabbed = false;
       this.wallBounce = false; this.momentum = 0; this.guard = false; this.fd = false;
@@ -68,7 +68,7 @@
       this.sf = 0;
       if (s !== 'attack') this.move = null;
       if (STUN.has(prev) && !STUN.has(s)) {
-        this.combo = { hits: 0, scale: 1, dmg: 0 };
+        this.combo = { hits: 0, scale: 1, dmg: 0, t: 0 };
         this.wallBounce = false;
         this.freeFrame = this.w.frame;
         this.w.onRecover(this, prev);
@@ -249,6 +249,7 @@
 
     step() {
       this.sf++;
+      if (this.combo.hits > 0) this.combo.t++; // thời gian combo (không tính hitstop)
       if (this.invT > 0) this.invT--;
       if (this.throwInvT > 0) this.throwInvT--;
       if (this.afterimg > 0) this.afterimg--;
@@ -886,6 +887,11 @@
         const i = this.inp;
         if ((i.fwdTapT >= i.frame - 2) && i.fwdTapT - i.lastFwdTap <= C.DASH_WINDOW) { this.setState('dash'); return; }
       }
+      // airdash cancel (vd Circle j.U > 66 > j.U trong dust loop)
+      if (this.contact && inst.dc && inWin && this.moveAir && this.airDashes > 0) {
+        const i = this.inp;
+        if ((i.fwdTapT >= i.frame - 2) && i.fwdTapT - i.lastFwdTap <= C.DASH_WINDOW) { this.move = null; this.moveAir = false; this.startAirdash(1); return; }
+      }
       // cancel bằng nút bấm
       this.tryActions();
     }
@@ -968,7 +974,7 @@
     doBurst(kind) {
       const m = SO.sysMove(this.c, kind === 'D' ? 'BURST_D' : 'BURST_O');
       this.burst = 0;
-      this.combo = { hits: 0, scale: 1, dmg: 0 };
+      this.combo = { hits: 0, scale: 1, dmg: 0, t: 0 };
       this.ko = false;
       const wasAir = this.isAir();
       this.setState('attack');

@@ -486,7 +486,7 @@
       let kbt = d.kbt, kby = d.kby, untBase = d.unt;
       if (ch && d.kv.CH) { const p = d.kv.CH.split(':'); kbt = p[0] || kbt; if (p[1]) kby = +p[1]; if (p[2]) untBase = +p[2]; }
       const gBounce = d.tags.has('GroundBounce') || (ch && d.tags.has('CHGroundBounce'));
-      if (def.combo.hits === 0) { def.combo.scale = 1; def.combo.dmg = 0; }
+      if (def.combo.hits === 0) { def.combo.scale = 1; def.combo.dmg = 0; def.combo.t = 0; }
       const wasCrouch = def.isCrouchPose() && !def.isAir();
       let dmg = 0;
       if (d.dmg > 0) {
@@ -508,7 +508,7 @@
       if (!airborneHit) {
         def.setState('hitstun');
         def.crouchHit = wasCrouch;
-        def.stun = Math.max(C.MIN_STUN, def.stunBase(inst, false) + (wasCrouch ? C.CROUCH_HITSTUN : 0) + C.CH_HITSTUN[chTier] + freeze - Math.floor(def.combo.hits / 8));
+        def.stun = Math.max(C.MIN_STUN, def.stunBase(inst, false) + (wasCrouch ? C.CROUCH_HITSTUN : 0) + C.CH_HITSTUN[chTier] + freeze - Math.floor(def.combo.hits / 8) - SO.comboStunDrop(def.combo.t));
         def.vx = away * kbx * C.KBX_GROUND;
         def.vy = 0;
       } else {
@@ -521,7 +521,7 @@
         if (gBounce) { def.vy = Math.min(def.vy, -10); def.vx *= 0.5; }
         let unt = untBase > 0 ? untBase : def.stunBase(inst, false) + 8;
         unt += freeze + C.CH_UNTECH[chTier];
-        unt = Math.round(unt * Math.max(C.JUGGLE_MIN, 1 - C.JUGGLE_DECAY * (def.combo.hits - 1)));
+        unt = Math.round(unt * Math.max(C.JUGGLE_MIN, 1 - C.JUGGLE_DECAY * (def.combo.hits - 1)) * SO.comboUntech(def.combo.t));
         def.untech = Math.max(6, unt);
         def.y = Math.max(def.y, 1);
         if (d.tags.has('WallBounce') || (d.tags.has('WallBounceCorner') && def.nearWall(180))) def.wallBounce = true;

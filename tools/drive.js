@@ -13,7 +13,8 @@ window.SO_DRIVE = function (o) {
     if ((m = inp.match(/^j?(\d*)([LMHU])$/))) {
       const ds = (m[1] || '5').split('').map(Number);
       if (ds.length === 1) push(ds[0], m[2], 2); else ds.forEach((d, i) => push(d, i === ds.length - 1 ? m[2] : null, 2));
-    } else if ((m = inp.match(/^(\d)$/))) push(+m[1], null, 3);
+    } else if (inp === '66' || inp === '44') { const d = +inp[0]; push(d, null, 2); out.push(T.blank()); push(d, null, 2); }
+    else if ((m = inp.match(/^(\d)$/))) push(+m[1], null, 3);
     out.push(T.blank());
     return out;
   }
@@ -33,7 +34,7 @@ window.SO_DRIVE = function (o) {
     if (o.trace && fr >= (o.traceFrom||0) && fr < o.trace) log.push('T' + fr + ' ' + a.state + (a.move ? ':' + a.move.d.id + '@' + a.mf : '') + ' rel' + a.inp.rel + ' buf' + JSON.stringify(a.inp.buf) + ' c' + a.contact + ' y' + Math.round(a.y) + ' aj' + a.airJumps + ' | ' + b.state + ' y' + Math.round(b.y) + ' h' + b.combo.hits);
     maxHits = Math.max(maxHits, b.combo.hits);
     if (cur && !cur.done) {
-      const ok = cur.id === 'jump' ? (a.state === 'air' || a.state === 'prejump') : a.state === 'attack' && a.move && a.move.d.id === cur.id;
+      const ok = cur.id === 'jump' ? (a.state === 'air' || a.state === 'prejump') : cur.id === 'prejump' ? a.state === 'prejump' : cur.id === 'airdash' ? a.state === 'airdash' : a.state === 'attack' && a.move && a.move.d.id === cur.id;
       if (ok) { cur.done = true; seq = []; log.push(fr + ' ' + cur.id + ' hits=' + b.combo.hits + ' def=' + b.state + ' y=' + Math.round(b.y)); }
       else if (tries > 40) { failed = cur.id + ' @' + fr + ' state=' + a.state + (a.move ? ':' + a.move.d.id + '@' + a.mf : '') + ' def=' + b.state + ' y=' + Math.round(b.y) + ' dx=' + Math.round(b.x - a.x); break; }
     }

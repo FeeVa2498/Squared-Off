@@ -38,3 +38,21 @@
     return out;
   };
 })();
+// Dust loop Circle: 2H > j.M j.H j.U > 66 > j.U > rejump j.L j.M j.H j.U > 66 > j.U, và không vô hạn
+(function () {
+  const loop = [{ in: '9', id: 'prejump' }, { in: 'L', id: 'CR_jL' }, { in: 'M', id: 'CR_jM' }, { in: 'H', id: 'CR_jH' }, { in: 'U', id: 'CR_jU' }, { in: '66', id: 'airdash' }, { in: 'U', id: 'CR_jU' }];
+  const start = [{ in: '2H', id: 'CR_2H' }, { in: '9', id: 'jump' }, { in: 'M', id: 'CR_jM' }, { in: 'H', id: 'CR_jH' }, { in: 'U', id: 'CR_jU' }, { in: '66', id: 'airdash' }, { in: 'U', id: 'CR_jU' }];
+  const base = window.SO_CIRCLE;
+  window.SO_CIRCLE = function () {
+    const out = base();
+    const add = (name, ok, info) => { out.total++; if (ok) out.passed++; else out.fails.push([name, JSON.stringify(info).slice(0, 500)]); };
+    const one = window.SO_DRIVE({ p1: 'Circle', dist: 110, tech: false, steps: start.concat(loop).map((x) => Object.assign({}, x)) });
+    add('Dust loop + 1 lần rejump (không tech)', !one.failed && one.maxHits >= 9, one);
+    let steps = start.slice();
+    for (let i = 0; i < 6; i++) steps = steps.concat(loop);
+    let techT = null;
+    const inf = window.SO_DRIVE({ p1: 'Circle', dist: 110, tech: true, frames: 1200, steps: steps.map((x) => Object.assign({}, x)), until: (W, a, b) => { if (b.state === 'air' && b.combo.hits === 0 && W.frame > 30 && techT === null) techT = W.frame; return techT !== null; } });
+    add('Dust loop không vô hạn: đối thủ tech ra trước 4 giây', techT !== null && techT < 240 && inf.maxHits < 20, { techT, maxHits: inf.maxHits });
+    return out;
+  };
+})();

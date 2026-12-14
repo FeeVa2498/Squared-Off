@@ -259,7 +259,7 @@ def build():
     add('CR_6H2', C_, '6H (hit 2)', **P, type='Followup', name='Upheave Slam', dmg=55, su=8, act=4, rec=26, ob=-14, oh=0, kbx=1.5, kby=2, kbt='Knockdown', sc=False, suc=False, hsa=12, hsd=12, props='CHGroundBounce|Fx=heavy,quake', hb=(110, 80, 130, 160))
     add('CR_jL', C_, 'j.L', **P, name='Air Pommel', dmg=9, su=5, act=4, rec=8, ob=2, oh=4, pr=0.85, kbx=1.0, kby=4, blk='High', unt=16, jc=True, props='Pose=pommel', hb=(60, 105, 64, 80))
     add('CR_jM', C_, 'j.M', **P, name='Air Downslash', dmg=24, su=7, act=5, rec=12, ob=2, oh=4, kbx=1.0, kby=4, blk='High', unt=20, jc=True, hb=(90, 20, 120, 100))
-    add('CR_jH', C_, 'j.H', **P, name='Turning Reverse Slash', dmg=45, su=10, act=5, rec=18, ob=3, oh=6, pr=1.0, kbx=1.6, kby=5, blk='High', unt=24, props='Pose=reverse', hb=(70, 50, 150, 170))
+    add('CR_jH', C_, 'j.H', **P, name='Turning Reverse Slash', dmg=45, su=10, act=5, rec=18, ob=3, oh=6, pr=1.0, kbx=1.4, kby=3, blk='High', unt=24, props='Pose=reverse', hb=(70, 50, 150, 170))
     # --- specials (bản EX là dòng *_EX, dùng khi có token hoặc đang Dragon Install) ---
     add('CR_236L', C_, '236L', **P, type='Special', name='Flame Burst', dmg=45, chip=8, su=13, act=14, rec=20, ob=-13, oh=2, kbx=3, spd=18, props='Proj=ray|Dist=80|Angle=40|EX=CR_236L_EX|Fx=fire', hb=(0, 30, 70, 70))
     add('CR_236L_EX', C_, '236L (EX)', **P, type='Special', name='Flame Burst EX', dmg=90, chip=15, su=13, act=14, rec=20, ob=-4, oh=0, hits=3, kbx=3, kby=4, kbt='Knockdown', spd=18, props='Proj=ray|Dist=80|Gap=230|Count=3|Step=7|Angle=40|Fx=fire', hb=(0, 30, 80, 80))
@@ -279,7 +279,7 @@ def build():
     add('CR_5U_BURST', C_, '5U (cancel)', **P, type='Unique', name='Power Burst', dmg=30, su=6, act=4, rec=18, ob=-6, oh=0, kbx=1.0, kby=7, kbt='Launch', unt=32, sc=False, suc=True, props='Script=powerup|Pose=raise|NoExtHurt|Fx=fire,burst', hb=(40, 110, 200, 220))
     add('CR_5U_DI', C_, '5U (Dragon Install)', **P, type='Unique', name='Dragon Blast', dmg=40, chip=8, su=12, act=8, rec=16, ob=3, oh=4, kbx=2.5, sc=False, suc=True, props='Proj=bomb|Dist=230|Fuse=6|Pose=raise|Fx=fire,heavy', hb=(0, 110, 150, 150))
     add('CR_2U', C_, '2U', **P, type='Unique', name='Ground Flare', dmg=30, chip=6, su=9, act=6, rec=16, ob=-4, oh=1, kbx=1.6, blk='Low', sc=False, suc=False, props='NoExtHurt|Fx=fire', hb=(140, 20, 130, 36))
-    add('CR_jU', C_, 'j.U', **P, type='Unique', name='Point Blank', dmg=50, chip=8, su=8, act=4, rec=16, ob=-4, oh=0, kbx=6, kby=4, kbt='Knockdown', air=True, sc=False, props='Vel=-7:4@8-12|WallBounce|NoExtHurt|Pose=reverse|Fx=fire,heavy', hb=(70, 90, 100, 120))
+    add('CR_jU', C_, 'j.U', **P, type='Unique', name='Point Blank', dmg=45, chip=8, su=8, act=4, rec=16, ob=-4, oh=0, kbx=1.0, kby=5, kbt='Launch', unt=32, pr=0.85, air=True, sc=False, dc=True, props='Vel=-3:1@8-11;-2:-9@12-15|WallBounce|NoExtHurt|Pose=reverse|Fx=fire,heavy', hb=(70, 90, 100, 120))
     # --- supers ---
     add('CR_214214M', C_, '214214M', **P, type='Super', name='Dragon Install', su=10, act=0, rec=10, oh=0, ob=0, inv='Full', invf='1-10', props='Script=dragon|Dur=480|Pose=raise|Fx=fire,burst')
     add('CR_236236H', C_, '236236H', **P, type='Super', name='Meteor Drive', dmg=250, chip=40, su=8, act=20, rec=30, ob=-20, oh=0, hits=5, kbx=4, kby=10, kbt='Hard_Knockdown', inv='Full', invf='1-12', props='Vel=15:0@8-27|NoExtHurt|Fx=fire,heavy,spin|SwordFire', hb=(60, 100, 150, 160))

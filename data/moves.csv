@@ -23,7 +23,7 @@ CR_6H,Circle,6H,,Upheave,Command,40,0,15,4,8,2,10,0,1,0.9,1.2,0,Normal,Mid,TRUE,
 CR_6H2,Circle,6H (hit 2),,Upheave Slam,Followup,55,0,8,4,26,-14,0,0,1,0.9,1.5,2,Knockdown,Mid,FALSE,FALSE,FALSE,FALSE,None,0,0,12,12,110,80,130,160,0,FALSE,0,2,"CHGroundBounce|Fx=heavy,quake"
 CR_jL,Circle,j.L,,Air Pommel,Normal,9,0,5,4,8,2,4,16,1,0.85,1,4,Normal,High,TRUE,TRUE,TRUE,FALSE,None,0,0,4,4,60,105,64,80,0,FALSE,0,1.9,Pose=pommel
 CR_jM,Circle,j.M,,Air Downslash,Normal,24,0,7,5,12,2,4,20,1,0.9,1,4,Normal,High,TRUE,TRUE,TRUE,FALSE,None,0,0,6,6,90,20,120,100,0,FALSE,0,2.5,
-CR_jH,Circle,j.H,,Turning Reverse Slash,Normal,45,0,10,5,18,3,6,24,1,1,1.6,5,Normal,High,TRUE,TRUE,FALSE,FALSE,None,0,0,6,6,70,50,150,170,0,FALSE,0,3.3,Pose=reverse
+CR_jH,Circle,j.H,,Turning Reverse Slash,Normal,45,0,10,5,18,3,6,24,1,1,1.4,3,Normal,High,TRUE,TRUE,FALSE,FALSE,None,0,0,6,6,70,50,150,170,0,FALSE,0,3.3,Pose=reverse
 CR_236L,Circle,236L,,Flame Burst,Special,45,8,13,14,20,-13,2,0,1,0.9,3,0,Normal,Mid,FALSE,TRUE,FALSE,FALSE,None,0,0,8,8,0,30,70,70,18,FALSE,0,4,Proj=ray|Dist=80|Angle=40|EX=CR_236L_EX|Fx=fire
 CR_236L_EX,Circle,236L (EX),,Flame Burst EX,Special,90,15,13,14,20,-4,0,0,3,0.9,3,4,Knockdown,Mid,FALSE,TRUE,FALSE,FALSE,None,0,0,8,8,0,30,80,80,18,FALSE,0,4,Proj=ray|Dist=80|Gap=230|Count=3|Step=7|Angle=40|Fx=fire
 CR_214M,Circle,214M,,Cannonball Roll,Special,60,10,12,18,16,-10,0,0,3,0.9,2.5,4,Knockdown,Mid,FALSE,TRUE,FALSE,FALSE,None,0,0,8,8,40,70,120,120,0,FALSE,0,4,Vel=10:0@12-29|NoExtHurt|EX=CR_214M_EX|Fx=spin
@@ -41,7 +41,7 @@ CR_5U,Circle,5U,,Power Up,Unique,0,0,30,0,12,0,0,0,1,0.9,1.5,0,Normal,Mid,FALSE,
 CR_5U_BURST,Circle,5U (cancel),,Power Burst,Unique,30,0,6,4,18,-6,0,32,1,0.9,1,7,Launch,Mid,FALSE,TRUE,FALSE,FALSE,None,0,0,8,8,40,110,200,220,0,FALSE,0,2,"Script=powerup|Pose=raise|NoExtHurt|Fx=fire,burst"
 CR_5U_DI,Circle,5U (Dragon Install),,Dragon Blast,Unique,40,8,12,8,16,3,4,0,1,0.9,2.5,0,Normal,Mid,FALSE,TRUE,FALSE,FALSE,None,0,0,8,8,0,110,150,150,0,FALSE,0,2,"Proj=bomb|Dist=230|Fuse=6|Pose=raise|Fx=fire,heavy"
 CR_2U,Circle,2U,,Ground Flare,Unique,30,6,9,6,16,-4,1,0,1,0.9,1.6,0,Normal,Low,FALSE,FALSE,FALSE,FALSE,None,0,0,8,8,140,20,130,36,0,FALSE,0,2,NoExtHurt|Fx=fire
-CR_jU,Circle,j.U,,Point Blank,Unique,50,8,8,4,16,-4,0,0,1,0.9,6,4,Knockdown,Mid,FALSE,FALSE,FALSE,FALSE,None,0,0,8,8,70,90,100,120,0,TRUE,0,2,"Vel=-7:4@8-12|WallBounce|NoExtHurt|Pose=reverse|Fx=fire,heavy"
+CR_jU,Circle,j.U,,Point Blank,Unique,45,8,8,4,16,-4,0,32,1,0.85,1,5,Launch,Mid,FALSE,FALSE,FALSE,TRUE,None,0,0,8,8,70,90,100,120,0,TRUE,0,2,"Vel=-3:1@8-11;-2:-9@12-15|WallBounce|NoExtHurt|Pose=reverse|Fx=fire,heavy"
 CR_214214M,Circle,214214M,,Dragon Install,Super,0,0,10,0,10,0,0,0,1,1,1.5,0,Normal,Mid,FALSE,FALSE,FALSE,FALSE,Full,1-10,0,12,12,0,0,0,0,0,FALSE,50,0,"Script=dragon|Dur=480|Pose=raise|Fx=fire,burst"
 CR_236236H,Circle,236236H,,Meteor Drive,Super,250,40,8,20,30,-20,0,0,5,1,4,10,Hard_Knockdown,Mid,FALSE,FALSE,FALSE,FALSE,Full,1-12,0,12,12,60,100,150,160,0,FALSE,50,0,"Vel=15:0@8-27|NoExtHurt|Fx=fire,heavy,spin|SwordFire"
 SQ_2L,Square,2L,,Crouch Light,Normal,10,0,7,3,7,-1,1,0,1,0.85,1.4,0,Normal,Low,TRUE,TRUE,FALSE,FALSE,None,0,0,4,4,66,18,62,24,0,FALSE,0,1.9,PLACEHOLDER
