@@ -497,6 +497,7 @@
       { label: 'Resume', act: () => (G.paused = false) },
       { label: 'Hitboxes (F1): ' + (R.debug ? 'ON' : 'OFF'), act: () => (R.debug = !R.debug), lr: () => (R.debug = !R.debug) },
       { label: 'Frame data panel (F2): ' + (R.frameData ? 'ON' : 'OFF'), act: () => (R.frameData = !R.frameData), lr: () => (R.frameData = !R.frameData) },
+      { label: 'Game speed: ' + Math.round(G.speed * 100) + '%', act: () => setSpeed(-1), lr: (dir) => setSpeed(dir) },
     ];
     if (W.training) {
       const ST = ['stand', 'crouch', 'jump', 'manual'], STN = { stand: 'Stand', crouch: 'Crouch', jump: 'Jump', manual: 'Controlled by P2' };
@@ -508,7 +509,7 @@
         { label: 'Dummy air tech: ' + (d.tech ? 'ON' : 'OFF'), act: () => (d.tech = !d.tech), lr: () => (d.tech = !d.tech) },
         { label: 'Auto refill HP / Burst: ' + (d.refill ? 'ON' : 'OFF'), act: () => (d.refill = !d.refill), lr: () => (d.refill = !d.refill) },
         { label: 'P1 always 75% Equilibrium: ' + (d.p1Meter ? 'ON' : 'OFF'), act: () => (d.p1Meter = !d.p1Meter), lr: () => (d.p1Meter = !d.p1Meter) },
-        { label: 'Reset positions', act: () => { W.startRound(); G.paused = false; } }
+        { label: 'Reset positions (Space · hold ←/→/↓ to pick, ↑ to swap)', act: () => { W.startRound(); G.paused = false; } }
       );
     }
     items.push(
@@ -557,8 +558,44 @@
       if (hit('back')) G.paused = false;
       return;
     }
+    if (W.training && (pressedNow.includes('Space') || padResetPressed())) trainingReset(W);
     W.step();
   }
+
+  // Training: Space = reset về vị trí gần nhất. Giữ trái / phải / xuống khi bấm = góc trái / góc phải / midscreen.
+  // Giữ lên = đổi bên hai người chơi (lên + trái / phải cũng được).
+  let padResetPrev = false;
+  function padResetPressed() {
+    const p = navigator.getGamepads && navigator.getGamepads()[0];
+    const on = !!(p && p.buttons[8] && p.buttons[8].pressed);
+    const r = on && !padResetPrev;
+    padResetPrev = on;
+    return r;
+  }
+  function heldDirs() {
+    const k = SO.keyHeld;
+    const d = { up: k('KeyW'), down: k('KeyS'), left: k('KeyA'), right: k('KeyD') };
+    const p = navigator.getGamepads && navigator.getGamepads()[0];
+    if (p) {
+      const b = (n) => !!(p.buttons[n] && p.buttons[n].pressed), ax = p.axes[0] || 0, ay = p.axes[1] || 0;
+      d.up = d.up || b(12) || ay < -0.5; d.down = d.down || b(13) || ay > 0.5;
+      d.left = d.left || b(14) || ax < -0.5; d.right = d.right || b(15) || ax > 0.5;
+    }
+    return d;
+  }
+  function trainingReset(W, dirs) {
+    const d = dirs || heldDirs(), last = W.layout || { pos: 'mid', swap: false };
+    let pos = last.pos, swap = last.swap;
+    if (d.left && !d.right) pos = 'left';
+    else if (d.right && !d.left) pos = 'right';
+    else if (d.down) pos = 'mid';
+    if (d.up) swap = true;
+    else if (d.left || d.right || d.down) swap = false;
+    W.startRound({ pos, swap });
+    const NAME = { mid: 'Midscreen', left: 'Left wall', right: 'Right wall' };
+    toast('Reset · ' + NAME[pos] + (swap ? ' · swapped' : ''), 60);
+  }
+  SO.trainingReset = trainingReset;
 
   // ------------------------------------------------------------------ HUD
   function drawHUD(W) {
@@ -777,9 +814,19 @@
   SO.draw = draw;
   SO.tick = tick;
 
+  // tốc độ game: logic vẫn tính theo frame 60 FPS, chỉ giãn thời gian thực mỗi frame để combo dễ quan sát
+  const SPEEDS = [1, 0.9, 0.85, 0.8, 0.75, 0.7];
+  G.speed = 0.85;
+  try { const v = +localStorage.getItem('so_speed'); if (SPEEDS.includes(v)) G.speed = v; } catch (e) {}
+  function setSpeed(dir) {
+    const i = SPEEDS.indexOf(G.speed);
+    G.speed = SPEEDS[(i - dir + SPEEDS.length) % SPEEDS.length];
+    try { localStorage.setItem('so_speed', String(G.speed)); } catch (e) {}
+  }
+  SO.setSpeed = setSpeed;
   let acc = 0, last = performance.now();
-  const STEP = 1000 / 60;
   function loop(now) {
+    const STEP = 1000 / (60 * G.speed);
     acc += Math.min(250, now - last);
     last = now;
     let n = 0;

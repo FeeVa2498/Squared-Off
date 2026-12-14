@@ -35,7 +35,7 @@
     W.dummy.refill = false;
     W.dummy.block = opts.block || 'none';
     const [a, b] = W.f;
-    a.x = 1200; b.x = 1200 + (opts.dist || 170);
+    a.x = SO.CFG.STAGE_W / 2 - 200; b.x = a.x + (opts.dist || 170);
     W.eq = 40;
     const q = [];
     if (m.air) { q.push(dirRaw(8)); q.push(dirRaw(8)); q.push(dirRaw(8)); for (let k = 0; k < 9; k++) q.push(blank()); }

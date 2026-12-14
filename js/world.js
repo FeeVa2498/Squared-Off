@@ -20,15 +20,26 @@
       this.startRound();
     }
 
-    startRound() {
-      const mid = C.STAGE_W / 2;
-      this.f[0].resetRound(mid - 230, 1);
-      this.f[1].resetRound(mid + 230, -1);
+    // layout (training): pos = 'mid' | 'left' | 'right', swap = đổi bên hai người chơi
+    startRound(layout) {
+      if (layout) this.layout = layout;
+      const L = this.layout || { pos: 'mid', swap: false };
+      const mid = C.STAGE_W / 2, GAP = 200;
+      const lo = (f) => 80 + f.c.w / 2 + 2, hi = (f) => C.STAGE_W - 80 - f.c.w / 2 - 2;
+      // a = người đứng bên trái, b = người đứng bên phải
+      const [a, b] = L.swap ? [this.f[1], this.f[0]] : [this.f[0], this.f[1]];
+      let xa, xb;
+      if (L.pos === 'left') { xa = lo(a); xb = xa + GAP; }
+      else if (L.pos === 'right') { xb = hi(b); xa = xb - GAP; }
+      else { xa = mid - 230; xb = mid + 230; }
+      a.resetRound(xa, 1);
+      b.resetRound(xb, -1);
       this.projs = [];
       this.fx = [];
       this.parts = [];
       this.screenFlash = null;
       this.quake = 0;
+      this.sepCap = 0;
       this.eq = 0;
       this.timer = C.ROUND_TIME * 60;
       this.freeze = 0;
@@ -173,8 +184,13 @@
       }
       // mép màn hình: camera cố định zoom nên hai người không thể xa nhau quá bề rộng khung nhìn.
       // Ai đang di chuyển ra xa thì bị chặn (như đụng tường), người kia không bị kéo theo.
-      const maxD = C.VIEW_W - a.c.w * 0.5 - b.c.w * 0.5 - C.SCREEN_MARGIN * 2;
+      const baseD = C.VIEW_W - a.c.w * 0.5 - b.c.w * 0.5 - C.SCREEN_MARGIN * 2;
       const d = b.x - a.x;
+      // đang bị bắn bay vào tường (wallSeek): bỏ giới hạn mép màn hình, camera lùi ra cho thấy cả hai.
+      // Sau đó giới hạn chỉ co lại theo khoảng cách thực (không giật), tới khi về mức thường.
+      if (a.wallSeek || b.wallSeek) this.sepCap = Math.max(this.sepCap || baseD, Math.abs(d));
+      else this.sepCap = Math.max(baseD, Math.min(this.sepCap || baseD, Math.abs(d)));
+      const maxD = this.sepCap;
       if (Math.abs(d) > maxD) {
         const over = Math.abs(d) - maxD;
         const s = SO.sign(d) || 1;
@@ -525,6 +541,16 @@
         def.untech = Math.max(6, unt);
         def.y = Math.max(def.y, 1);
         if (d.tags.has('WallBounce') || (d.tags.has('WallBounceCorner') && def.nearWall(180))) def.wallBounce = true;
+        // WallBounce=Tốc độ:BậtX:BậtY:Untech — bay thẳng vào tường rồi nảy ngược lại thành đường cong
+        def.wallSeek = null;
+        if (d.kv.WallBounce) {
+          const [spd, bx, by, bu] = d.kv.WallBounce.split(':').map(Number);
+          def.wallSeek = { dir: away, spd: spd || 16, bx: bx || 6, by: by || 12, unt: Math.round((bu || 30) * SO.comboUntech(def.combo.t)) };
+          def.wallBounce = true;
+          def.vx = away * def.wallSeek.spd;
+          def.vy = 0;
+          def.y = Math.max(def.y, 20);
+        }
       }
       if (c.type === 'strike' && !def.isAir() && def.atWall(away)) att.pushV = -away * kbx * C.KBX_GROUND * 0.8;
       if (chTier) {

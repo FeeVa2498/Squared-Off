@@ -172,6 +172,12 @@
       viewW = C.VIEW_W / (1 + 0.32 * Math.min(1, k * 1.6));
       zx = z.x; zy = 0;
     }
+    // camera lùi ra khi hai người cách xa hơn khung nhìn (chỉ xảy ra khi bị bắn bay vào tường)
+    const need = Math.abs(a.x - b.x) + a.c.w * 0.5 + b.c.w * 0.5 + C.SCREEN_MARGIN * 2;
+    const wideT = Math.max(C.VIEW_W, need);
+    R.cam.wide = R.cam.wide ? R.cam.wide + (wideT - R.cam.wide) * (wideT > R.cam.wide ? 0.5 : 0.12) : wideT;
+    R.cam.wide = Math.max(R.cam.wide, need);
+    if (R.cam.wide > C.VIEW_W + 0.5) viewW = Math.min(R.cam.wide, C.STAGE_W);
     const scale = R.W / viewW;
     const cx = zx === null ? mid : mid + (zx - mid) * 0.7;
     const camX = SO.clamp(cx - viewW / 2, 0, C.STAGE_W - viewW);

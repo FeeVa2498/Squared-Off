@@ -18,6 +18,9 @@ Tay cầm: X = L, Y = M, B = H, A = U, Start = Pause.
 
 - **F1**: bật/tắt hitbox.
 - **F2**: bật/tắt bảng frame data trong chế độ Training.
+- **Space** (Training): reset vị trí. Bấm không thì về trạng thái gần nhất. Giữ ← / → / ↓ khi bấm: P1 trong góc trái / P2 trong góc phải / midscreen. Giữ ↑ khi bấm (có thể kèm ←/→): đổi bên hai người chơi. Tay cầm: nút Select.
+- **Tốc độ game**: mặc định 85% (logic vẫn 60 frame, chỉ giãn thời gian thực để dễ xem combo). Đổi trong menu pause (Tab), 70%–100%.
+- **Sàn đấu**: từ midscreen tới tường 660px (rộng 1480).
 
 ### Lệnh hệ thống
 
@@ -139,11 +142,11 @@ Rushdown cầm đại kiếm. Có hệ thống token: bấm 5U để nạp 1 tok
 | 623L | Command grab, xách cổ hất tung lên, nối được combo trên không |
 | 5U | Nạp token (startup 30f). Cancel từ normal sang 5U thì ra Power Burst: startup 6f, hất tung nhẹ và vẫn nạp token |
 | 2U | Bắn tia lửa thấp: đòn low, disjoint, không special cancel được |
-| j.U | Bắn nổ ở cự ly sát: bản thân bị bắn lùi ra sau rất xa (khoảng 192px), đối thủ bị hất lên. Bắn ngay trong lúc airdash thì đà lao tới thắng độ giật, Circle còn trôi nhẹ về trước (AdRecoil=-0.2), nên sau j.U thứ hai vẫn đáp đất gần đối thủ để rejump. Airdash của Circle: 20px/f trong 16f. Không dash cancel được, nhưng recovery ngắn (10f) nên nếu bắn đủ cao thì kịp airdash (66) rồi j.U tiếp như một link. Bắn thấp thì chạm đất trước. Gần tường thì đối thủ wall bounce |
+| j.U | Bắn nổ ở cự ly sát. Circle bị giật lùi ra sau và hơi bốc lên (khoảng 192px). Đối thủ bị bắn bay thẳng vào tường (36px/f, không rơi, không tech được), đập tường rồi nảy ngược lại theo đường cong (18px/f ngang, 8 dọc), sau khi nảy có 40f untech (giảm theo combo drop-off). Lúc đối thủ bay, giới hạn mép màn hình tạm bỏ và camera lùi ra. Recovery 18f, không dash cancel. Airdash ngay trong lúc này rồi đợi khoảng 8-14f mới bấm j.U thì trúng đối thủ đang nảy về. j.U bấm trong lúc airdash: đà lao tới thắng độ giật (AdRecoil=-0.2). Airdash của Circle: 20px/f trong 16f |
 | 214214M | Dragon Install: trong 8 giây mọi special đều là bản EX mà không tốn token. 5U thành Dragon Blast (+3 khi bị đỡ) |
 | 236236H | Meteor Drive: lao tới bốc lửa như thiên thạch |
 
-**Dust loop** (kiểu Sol GGXX, đã test): 2H > jc > j.M j.H j.U > (j.U hết recovery) 66 > j.U > đáp đất > rejump j.L j.M j.H j.U. Airdash sau j.U là link, không phải cancel: phải bắn j.U đủ cao mới kịp. Làm được 1 lần rejump, sau đó đối thủ tech ra (khoảng 2 giây combo).
+**Dust loop** (kiểu Sol GGXX, đã test từ midscreen): 2H > jc > j.M j.H j.U (đối thủ đập tường nảy về) > 66 > đợi khoảng 8-14f > j.U (đập tường lần nữa) > đáp đất > rejump j.L j.M j.H j.U. Được khoảng 9 hit; tới lần airdash thứ hai thì không kịp nữa và đối thủ rơi xuống, nên không vô hạn.
 
 Combo demo (đã test, khoảng 15 hit / 317 sát thương): c.M f.M 5H 3H 214M (EX) c.M 2H jc j.L j.M jc j.M j.H j.623H
 

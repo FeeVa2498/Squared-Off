@@ -44,7 +44,7 @@
       this.combo = { hits: 0, scale: 1, dmg: 0, t: 0 };
       this.buffs = { burst: 0, dmgUp: 0, grayRegen: 0 };
       this.contact = null; this.hitIdx = -1; this.chain = []; this.grabbed = false;
-      this.wallBounce = false; this.momentum = 0; this.guard = false; this.fd = false;
+      this.wallBounce = false; this.wallSeek = null; this.momentum = 0; this.guard = false; this.fd = false;
       this.crouchBlock = false; this.crouchHit = false; this.vanish = false;
       this.jumpDir = 0; this.afterimg = 0; this.ko = false; this.recoilT = 0; this.ghosts = []; this.iadQueued = 0; this.adUsedT = -99;
       this.lastHS = 0; this.landT = C.LANDING; this.kdT = 0;
@@ -70,6 +70,7 @@
       if (STUN.has(prev) && !STUN.has(s)) {
         this.combo = { hits: 0, scale: 1, dmg: 0, t: 0 };
         this.wallBounce = false;
+        this.wallSeek = null;
         this.freeFrame = this.w.frame;
         this.w.onRecover(this, prev);
       }
@@ -539,6 +540,22 @@
       }
     }
     airhitStep() {
+      if (this.wallSeek) {
+        const ws = this.wallSeek;
+        this.vx = ws.dir * ws.spd;
+        this.vy = 0;
+        if (this.atWall(ws.dir)) {
+          this.wallSeek = null;
+          this.wallBounce = false;
+          this.vx = -ws.dir * ws.bx;
+          this.vy = ws.by;
+          this.untech = this.sf + ws.unt;
+          this.w.quake = Math.max(this.w.quake || 0, 8);
+          this.w.fx.push({ type: 'ring', x: this.x, y: this.y + 80, t: 0, life: 16, r: 90, color: '#c44' });
+          this.w.fx.push({ type: 'text', x: this.x, y: this.y + 200, text: 'WALL!', t: 0, life: 40 });
+        }
+        return;
+      }
       const juggle = 1 + Math.min(0.5, this.combo.hits * 0.025);
       this.vy -= this.c.grav * juggle;
       this.vx *= 0.995;

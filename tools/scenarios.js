@@ -24,7 +24,7 @@
     W.dummy.block = o.block || 'none';
     if (o.p2seq) W.dummy.stance = 'manual';
     const [a, b] = W.f;
-    a.x = 1200; b.x = 1200 + (o.dist || 120);
+    a.x = SO.CFG.STAGE_W / 2 - 200; b.x = a.x + (o.dist || 120);
     W.eq = o.eq === undefined ? 40 : o.eq;
     if (o.setup) o.setup(W, a, b);
     const q1 = parse(o.p1seq || []), q2 = parse(o.p2seq || [], true);

@@ -8,7 +8,7 @@
   // ---- Hằng số hệ thống (đơn vị: frame @60fps, pixel ở độ phân giải 1080p) ----
   SO.CFG = {
     FPS: 60,
-    STAGE_W: 2800,
+    STAGE_W: 1480, // tường ở 80 và STAGE_W-80: midscreen -> tường 660px
     VIEW_W: 760, // bề rộng khung nhìn (world px) — camera không zoom; nhân vật cao ~45% màn hình như GGXX
     SCREEN_MARGIN: 24, // khoảng cách tối thiểu từ người chơi tới mép màn hình
     CHARGE: 40, // số frame giữ để charge ([4]6, [2]8)
@@ -347,8 +347,9 @@
   const GAME_CODES = new Set();
   BIND.forEach((b) => Object.values(b).forEach((arr) => arr.forEach((c) => GAME_CODES.add(c))));
   SO.keysPressedOnce = []; // dùng cho menu
+  SO.keyHeld = (code) => keys.has(code);
   window.addEventListener('keydown', (e) => {
-    if (GAME_CODES.has(e.code) || e.code === 'Enter' || e.code === 'Backspace' || e.code === 'F1' || e.code === 'F2') e.preventDefault();
+    if (GAME_CODES.has(e.code) || e.code === 'Enter' || e.code === 'Space' || e.code === 'Backspace' || e.code === 'F1' || e.code === 'F2') e.preventDefault();
     if (!keys.has(e.code)) SO.keysPressedOnce.push(e.code);
     keys.add(e.code);
   });

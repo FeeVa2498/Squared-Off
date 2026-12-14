@@ -2,7 +2,7 @@
 window.SO_DRIVE = function (o) {
   const W = SO.newMatch(o.p1, o.p2 || 'Square', 'training');
   W.dummy.refill = false; W.dummy.block = o.block || 'none'; W.dummy.tech = o.tech !== undefined ? o.tech : false;
-  const [a, b] = W.f; a.x = 1200; b.x = 1200 + (o.dist || 110); W.eq = o.eq === undefined ? 40 : o.eq;
+  const [a, b] = W.f; a.x = SO.CFG.STAGE_W / 2 - 200; b.x = a.x + (o.dist || 110); W.eq = o.eq === undefined ? 40 : o.eq;
   if (o.setup) o.setup(W, a, b);
   const T = SO_TEST, steps = o.steps.slice();
   let cur = null, seq = [], tries = 0; const log = []; let failed = null; let maxHits = 0;
@@ -25,7 +25,7 @@ window.SO_DRIVE = function (o) {
       // như người chơi: đợi đòn hiện tại trúng (hoặc đang tự do) rồi mới nhập lệnh tiếp
       const A = W.f[0];
       const busy = A.state === 'attack' && A.move && !A.contact && !cur?.now && A.mf < A.move.total - 6;
-      if (cur && !busy) { seq = mk(cur.in); tries++; if (/\d\d/.test(cur.in)) for (let k = 0; k < 6; k++) seq.push(T.blank()); }
+      if (cur && !busy) { seq = mk(cur.in); if (cur.wait && tries === 0) for (let k = 0; k < cur.wait; k++) seq.unshift(T.blank()); tries++; if (/\d\d/.test(cur.in)) for (let k = 0; k < 6; k++) seq.push(T.blank()); }
     }
     return seq.shift() || T.blank();
   }, null];
