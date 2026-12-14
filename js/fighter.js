@@ -46,7 +46,7 @@
       this.contact = null; this.hitIdx = -1; this.chain = []; this.grabbed = false;
       this.wallBounce = false; this.momentum = 0; this.guard = false; this.fd = false;
       this.crouchBlock = false; this.crouchHit = false; this.vanish = false;
-      this.jumpDir = 0; this.afterimg = 0; this.ko = false; this.recoilT = 0; this.ghosts = []; this.iadQueued = 0;
+      this.jumpDir = 0; this.afterimg = 0; this.ko = false; this.recoilT = 0; this.ghosts = []; this.iadQueued = 0; this.adUsedT = -99;
       this.lastHS = 0; this.landT = C.LANDING; this.kdT = 0;
       this.blockArm = 0; this.freeFrame = 0;
       this.gim = {};
@@ -480,8 +480,8 @@
         return;
       }
       if (this.airDashes > 0 && this.y > 50 && !(this.G.noAirdash && this.G.noAirdash(this))) {
-        if (i.fwdTapT === i.frame && i.frame - i.lastFwdTap <= C.DASH_WINDOW) { this.startAirdash(1); return; }
-        if (i.backTapT === i.frame && i.frame - i.lastBackTap <= C.DASH_WINDOW) { this.startAirdash(-1); return; }
+        if (i.frame - i.fwdTapT <= 4 && i.fwdTapT > this.adUsedT && i.fwdTapT - i.lastFwdTap <= C.DASH_WINDOW) { this.adUsedT = i.fwdTapT; this.startAirdash(1); return; }
+        if (i.frame - i.backTapT <= 4 && i.backTapT > this.adUsedT && i.backTapT - i.lastBackTap <= C.DASH_WINDOW) { this.adUsedT = i.backTapT; this.startAirdash(-1); return; }
       }
     }
     airJump(d) {

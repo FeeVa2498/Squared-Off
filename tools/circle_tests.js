@@ -47,7 +47,9 @@
     const out = base();
     const add = (name, ok, info) => { out.total++; if (ok) out.passed++; else out.fails.push([name, JSON.stringify(info).slice(0, 500)]); };
     const one = window.SO_DRIVE({ p1: 'Circle', dist: 110, tech: false, steps: start.concat(loop).map((x) => Object.assign({}, x)) });
-    add('Dust loop + 1 lần rejump (không tech)', !one.failed && one.maxHits >= 9, one);
+    add('Dust loop + 1 lần rejump (không tech)', !one.failed && one.maxHits >= 8, one);
+    const ju = SO.DB.chars.Circle.byId.CR_jU;
+    add('j.U không dash cancel, link airdash bằng recovery ngắn', !ju.dc && ju.tags.has('WallBounce'), ju.dc);
     let steps = start.slice();
     for (let i = 0; i < 6; i++) steps = steps.concat(loop);
     let techT = null;

@@ -99,6 +99,7 @@ Các tag ngăn cách bằng dấu `|`. Tag dạng `Key=Value` có tác dụng tr
 - **Jump cancel** (khi đòn trúng hoặc bị đỡ): 5L, 5M, 5H, 2H. 6M và 6H không jump cancel được. Trên không, jump cancel tức là nhảy kép. Star có luật riêng.
 - **Super cancel:** chiêu nào special cancel được thì cũng super cancel được.
 - **Pushback:** mọi đòn trúng hoặc bị đỡ đều đẩy đối thủ lùi lại tối thiểu một đoạn.
+- **Airdash buffer:** gõ 66 trong 4f cuối recovery của đòn trên không vẫn ra airdash ngay khi tự do.
 - **Combo drop-off** (chống infinite):
   - Thời gian combo được tính từ hit đầu tiên.
   - Thời gian untech nhân với hệ số giảm dần theo thời gian combo: 100% → 85% (2.5s) → 60% (4.5s) → 40% (6.5s) → 25% (8.5s) → 10% (10.5s). Ngoài ra còn giảm thêm 2% mỗi hit.
@@ -138,11 +139,11 @@ Rushdown cầm đại kiếm. Có hệ thống token: bấm 5U để nạp 1 tok
 | 623L | Command grab, xách cổ hất tung lên, nối được combo trên không |
 | 5U | Nạp token (startup 30f). Cancel từ normal sang 5U thì ra Power Burst: startup 6f, hất tung nhẹ và vẫn nạp token |
 | 2U | Bắn tia lửa thấp: đòn low, disjoint, không special cancel được |
-| j.U | Bắn nổ ở cự ly sát, đẩy đối thủ lên và lùi nhẹ, bản thân rơi nhanh xuống. Airdash cancel được (66). Trúng gần góc thì đối thủ wall bounce |
+| j.U | Bắn nổ ở cự ly sát: bản thân bị bắn lùi ra sau, đối thủ bị hất lên. Không dash cancel được, nhưng recovery ngắn (10f) nên nếu bắn đủ cao thì kịp airdash (66) rồi j.U tiếp như một link. Bắn thấp thì chạm đất trước. Gần tường thì đối thủ wall bounce |
 | 214214M | Dragon Install: trong 8 giây mọi special đều là bản EX mà không tốn token. 5U thành Dragon Blast (+3 khi bị đỡ) |
 | 236236H | Meteor Drive: lao tới bốc lửa như thiên thạch |
 
-**Dust loop** (kiểu Sol GGXX, đã test): 2H > jc > j.M j.H j.U > 66 (airdash cancel) > j.U > đáp đất > rejump j.L j.M j.H j.U > 66 > j.U. Làm được 1 lần rejump, đến lần rejump thứ hai đối thủ tech ra được (khoảng 2 giây combo). j.U có thể airdash cancel khi trúng hoặc bị đỡ.
+**Dust loop** (kiểu Sol GGXX, đã test): 2H > jc > j.M j.H j.U > (j.U hết recovery) 66 > j.U > đáp đất > rejump j.L j.M j.H j.U. Airdash sau j.U là link, không phải cancel: phải bắn j.U đủ cao mới kịp. Làm được 1 lần rejump, sau đó đối thủ tech ra (khoảng 2 giây combo).
 
 Combo demo (đã test, khoảng 15 hit / 317 sát thương): c.M f.M 5H 3H 214M (EX) c.M 2H jc j.L j.M jc j.M j.H j.623H
 
