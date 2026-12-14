@@ -44,7 +44,7 @@
       this.combo = { hits: 0, scale: 1, dmg: 0, t: 0 };
       this.buffs = { burst: 0, dmgUp: 0, grayRegen: 0 };
       this.contact = null; this.hitIdx = -1; this.chain = []; this.grabbed = false;
-      this.wallBounce = false; this.wallSeek = null; this.momentum = 0; this.guard = false; this.fd = false;
+      this.wallBounce = false; this.wallSeek = null; this.floatT = 0; this.momentum = 0; this.guard = false; this.fd = false;
       this.crouchBlock = false; this.crouchHit = false; this.vanish = false;
       this.jumpDir = 0; this.afterimg = 0; this.ko = false; this.recoilT = 0; this.ghosts = []; this.iadQueued = 0; this.adUsedT = -99;
       this.lastHS = 0; this.landT = C.LANDING; this.kdT = 0;
@@ -550,6 +550,7 @@
           this.vx = -ws.dir * ws.bx;
           this.vy = ws.by;
           this.untech = this.sf + ws.unt;
+          this.floatT = ws.fl;
           this.w.quake = Math.max(this.w.quake || 0, 8);
           this.w.fx.push({ type: 'ring', x: this.x, y: this.y + 80, t: 0, life: 16, r: 90, color: '#c44' });
           this.w.fx.push({ type: 'text', x: this.x, y: this.y + 200, text: 'WALL!', t: 0, life: 40 });
@@ -557,7 +558,9 @@
         return;
       }
       const juggle = 1 + Math.min(0.5, this.combo.hits * 0.025);
-      this.vy -= this.c.grav * juggle;
+      // sau khi nảy tường: rơi chậm một lúc cho dễ đuổi theo
+      const fl = this.floatT > 0 ? (this.floatT--, 0.35) : 1;
+      this.vy -= this.c.grav * juggle * fl;
       this.vx *= 0.995;
       if (this.wallBounce && this.atWall(SO.sign(this.vx))) {
         this.wallBounce = false;

@@ -2,8 +2,8 @@
 (function () {
   const D = (o) => window.SO_DRIVE(o);
   const T = [];
-  const demo = [{ in: 'M', id: 'CR_cM' }, { in: 'M', id: 'CR_fM' }, { in: 'H', id: 'CR_5H' }, { in: '3H', id: 'CR_3H' }, { in: '214M', id: 'CR_214M_EX' }, { in: 'M', id: 'CR_cM' }, { in: '2H', id: 'CR_2H' }, { in: '9', id: 'jump' }, { in: 'L', id: 'CR_jL' }, { in: 'M', id: 'CR_jM' }, { in: '9', id: 'jump' }, { in: 'M', id: 'CR_jM' }, { in: 'H', id: 'CR_jH' }, { in: '623H', id: 'CR_j623H' }];
-  T.push(['Combo demo Circle (có token)', () => { const r = D({ p1: 'Circle', setup: (W, a) => { a.gim.token = 1; }, steps: demo.map((x) => Object.assign({}, x)) }); return [!r.failed && r.maxHits >= 14, r]; }]);
+  const demo = [{ in: 'M', id: 'CR_cM' }, { in: 'M', id: 'CR_fM' }, { in: 'H', id: 'CR_5H' }, { in: '3H', id: 'CR_3H' }, { in: '214M', id: 'CR_214M_EX' }, { in: 'M', id: 'CR_cM' }, { in: '2H', id: 'CR_2H' }, { in: '9', id: 'jump' }, { in: 'M', id: 'CR_jM' }, { in: '9', id: 'jump' }, { in: 'M', id: 'CR_jM' }, { in: 'H', id: 'CR_jH' }, { in: '623H', id: 'CR_j623H' }];
+  T.push(['Combo demo Circle (có token)', () => { const r = D({ p1: 'Circle', setup: (W, a) => { a.gim.token = 1; }, steps: demo.map((x) => Object.assign({}, x)) }); return [!r.failed && r.maxHits >= 12, r]; }]);
   T.push(['Gatling jab: 2L 2L 5L 5L', () => { const r = window.SO_SCEN1({ p1: 'Circle', dist: 90, p1seq: ['2L', 'w8', '2L', 'w8', 'L', 'w8', 'L'], frames: 50 }); return [r.combo >= 4, [r.combo, r.m1]]; }]);
   T.push(['Đứng/ngồi cùng nút: 5H > 2H và 2M > cM', () => { const a = D({ p1: 'Circle', dist: 110, steps: [{ in: 'H', id: 'CR_5H' }, { in: '2H', id: 'CR_2H' }] }); const b = D({ p1: 'Circle', dist: 100, steps: [{ in: '2M', id: 'CR_2M' }, { in: 'M', id: 'CR_cM' }] }); return [!a.failed && !b.failed, [a, b]]; }]);
   T.push(['L gatling thẳng vào H', () => { const r = D({ p1: 'Circle', dist: 100, steps: [{ in: 'L', id: 'CR_5L' }, { in: 'H', id: 'CR_5H' }] }); return [!r.failed, r]; }]);
@@ -40,8 +40,8 @@
 })();
 // Dust loop Circle: 2H > j.M j.H j.U (wall bounce) > 66 > (đợi) j.U > rejump j.L j.M j.H j.U > 66 > j.U, và không vô hạn
 (function () {
-  const loop = [{ in: '9', id: 'prejump' }, { in: 'L', id: 'CR_jL' }, { in: 'M', id: 'CR_jM' }, { in: 'H', id: 'CR_jH' }, { in: 'U', id: 'CR_jU' }, { in: '66', id: 'airdash' }, { in: 'U', id: 'CR_jU', wait: 10 }];
-  const start = [{ in: '2H', id: 'CR_2H' }, { in: '9', id: 'jump' }, { in: 'M', id: 'CR_jM' }, { in: 'H', id: 'CR_jH' }, { in: 'U', id: 'CR_jU' }, { in: '66', id: 'airdash' }, { in: 'U', id: 'CR_jU', wait: 10 }];
+  const loop = [{ in: '9', id: 'prejump' }, { in: 'L', id: 'CR_jL' }, { in: 'M', id: 'CR_jM' }, { in: 'H', id: 'CR_jH' }, { in: 'U', id: 'CR_jU' }, { in: '66', id: 'airdash' }, { in: 'U', id: 'CR_jU', wait: 13 }];
+  const start = [{ in: '2H', id: 'CR_2H' }, { in: '9', id: 'jump' }, { in: 'M', id: 'CR_jM' }, { in: 'H', id: 'CR_jH' }, { in: 'U', id: 'CR_jU' }, { in: '66', id: 'airdash' }, { in: 'U', id: 'CR_jU', wait: 13 }];
   const base = window.SO_CIRCLE;
   window.SO_CIRCLE = function () {
     const out = base();

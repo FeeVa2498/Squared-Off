@@ -530,7 +530,7 @@
       } else {
         def.setState('airhit');
         def.kdType = kbt === 'Normal' ? 'Launch' : kbt;
-        if (kby !== 0) def.vy = kby * C.KBY;
+        if (kby !== 0) def.vy = kby * C.KBY * Math.sqrt(C.GRAV_SCALE);
         else def.vy = def.y > 0 ? 7 : 6;
         def.vx = away * Math.max(0.5, kbx) * C.KBX_AIR;
         def.groundBounce = gBounce;
@@ -541,11 +541,11 @@
         def.untech = Math.max(6, unt);
         def.y = Math.max(def.y, 1);
         if (d.tags.has('WallBounce') || (d.tags.has('WallBounceCorner') && def.nearWall(180))) def.wallBounce = true;
-        // WallBounce=Tốc độ:BậtX:BậtY:Untech — bay thẳng vào tường rồi nảy ngược lại thành đường cong
+        // WallBounce=Tốc độ:BậtX:BậtY:Untech:Lơ lửng (số frame rơi chậm sau khi nảy) — bay thẳng vào tường rồi nảy ngược lại thành đường cong
         def.wallSeek = null;
         if (d.kv.WallBounce) {
-          const [spd, bx, by, bu] = d.kv.WallBounce.split(':').map(Number);
-          def.wallSeek = { dir: away, spd: spd || 16, bx: bx || 6, by: by || 12, unt: Math.round((bu || 30) * SO.comboUntech(def.combo.t)) };
+          const [spd, bx, by, bu, fl] = d.kv.WallBounce.split(':').map(Number);
+          def.wallSeek = { dir: away, spd: spd || 16, bx: bx || 6, by: by || 12, unt: Math.round((bu || 30) * SO.comboUntech(def.combo.t)), fl: fl || 0 };
           def.wallBounce = true;
           def.vx = away * def.wallSeek.spd;
           def.vy = 0;

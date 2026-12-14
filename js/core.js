@@ -15,7 +15,8 @@
     CHARGE_KEEP: 10, // giữ charge thêm bao nhiêu frame sau khi nhả
     KBX_GROUND: 3, // Knockback_X * 3 = vận tốc đẩy lùi trên đất (px/f)
     KBX_AIR: 2.2, // Knockback_X * 2.2 = vận tốc ngang khi bị hất tung
-    KBY: 2, // Knockback_Y * 2 = vận tốc bay lên (px/f)
+    KBY: 2, // Knockback_Y * 2 = vận tốc bay lên (px/f), nhân thêm sqrt(GRAV_SCALE)
+    GRAV_SCALE: 0.72, // trọng lực chung kiểu GGXX: rơi chậm, lơ lửng hơn. Độ cao nhảy / hất tung giữ nguyên, thời gian trên không dài hơn
     PUSH_DECAY: 0.75,
     CROUCH_HITSTUN: 2,
     CH_HITSTUN: [0, 3, 5, 8], // hitstun cộng thêm khi counter hit theo cấp L / M / H
@@ -273,9 +274,10 @@
       walkB: num(r.Walk_Back, 3.3),
       dash: num(r.Dash_Speed, 10),
       backdash: Math.round(num(r.Backdash_Frames, 22)),
-      jumpV: num(r.Jump_Velocity, 19),
-      jumpX: num(r.Jump_Fwd_Speed, 5),
-      grav: num(r.Gravity, 0.95),
+      // GRAV_SCALE: g nhân k, vận tốc nhảy nhân sqrt(k) -> cùng độ cao, cùng tầm xa, lâu hơn 1/sqrt(k)
+      jumpV: num(r.Jump_Velocity, 19) * Math.sqrt(SO.CFG.GRAV_SCALE),
+      jumpX: num(r.Jump_Fwd_Speed, 5) * Math.sqrt(SO.CFG.GRAV_SCALE),
+      grav: num(r.Gravity, 0.95) * SO.CFG.GRAV_SCALE,
       adash: num(r.Airdash_Speed, 14),
       adashF: Math.round(num(r.Airdash_Frames, 15)),
       airJumps: Math.round(num(r.Air_Jumps, 1)),
