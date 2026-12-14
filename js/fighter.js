@@ -785,6 +785,8 @@
         dmgMul: 1, armorLeft: m.armor, armorVs: null,
         sc: m.sc, suc: m.suc, jc: m.jc, dc: m.dc, casterAct: m.casterAct,
         vel: m.vel, airCancel: +m.kv.AirCancel || 0, chCarry,
+        // AdRecoil=k: ra chiêu ngay trong lúc airdash thì đà lao tới triệt bớt độ giật lùi (Vel x nhân k)
+        velMulX: this.state === 'airdash' && m.kv.AdRecoil ? +m.kv.AdRecoil : 1,
       };
       Object.assign(inst, opts.inst || {});
       if (this.G.modify) this.G.modify(this, inst);
@@ -833,8 +835,8 @@
       let velSet = false;
       for (const s of inst.vel) {
         if (t >= s.a && t <= s.b) {
-          this.vx = s.vx * this.facing;
-          if (s.vy !== 0 || this.moveAir) this.vy = s.vy;
+          this.vx = s.vx * (s.vx < 0 ? inst.velMulX : 1) * this.facing;
+          if (s.vy !== 0 || this.moveAir) this.vy = s.vy > 0 && inst.velMulX < 1 ? Math.min(this.vy, s.vy * inst.velMulX) : s.vy;
           if (s.vy > 0) this.moveAir = true;
           velSet = true;
         }
